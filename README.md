@@ -1,8 +1,28 @@
 # Stark Garage
 
-An agentic engineering toolbox for Claude Code. 14 slash commands, 7 specialized agents, and a browser-automation skill that handle everything from a single bug fix to a full autonomous release with parallel builds and deep security review.
+An agentic engineering toolbox for Claude Code, OpenCode, and Codex. 14 slash commands, 7 specialized agents, and a browser-automation skill that handle everything from a single bug fix to a full autonomous release with parallel builds and deep security review.
 
 **GitHub Issues are the backbone.** Every piece of work is a GitHub issue. Specs live in issue bodies. Dependencies are tracked in issue bodies. Milestones scope releases. The `gh` CLI drives everything.
+
+## Codex
+
+Install the Codex port into your project with `bash golden/deploy.sh --codex /path/to/project`. The port uses repo-local skills in `.agents/skills` and custom roles in `.codex/agents`. It keeps the shared Stark Garage commands and roles in `.agents/stark-garage`. Re-run the installer from an updated Stark Garage checkout to refresh its managed files. Existing project instructions and custom skill or agent files are preserved. The Codex installer does not install browser packages or change Claude or OpenCode settings.
+
+Open the project in Codex. Use `/skills` to choose a workflow or explicitly mention it with `$`. For example:
+
+```text
+$bootstrap
+$index-project
+$investigate add user authentication
+$create-issues me
+$setup-release enhancement
+$wiggum
+$review-pr 42
+```
+
+These run the canonical Stark Garage workflows, including GitHub issue dependencies, release milestones, branch selection, validation and review. Browser automation uses your active Codex client's browser tools. Project state is stored in `.codex/stark-garage/project-state.md` with the indexed branch and commit. Use `$index-project verify` for a read-only drift check. The generated Codex roles use the configured Codex model and can run inline when delegation is unavailable.
+
+Validate the Codex installer with `bash golden/tests/codex-smoke-test.sh`. See the [Codex skills guide](https://developers.openai.com/codex/skills) and [custom agents guide](https://developers.openai.com/codex/subagents) for supported clients.
 
 ## Quick Start
 

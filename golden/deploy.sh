@@ -5,7 +5,10 @@ set -euo pipefail
 # Usage: ./deploy.sh /path/to/project
 
 GOLDEN_DIR="$(cd "$(dirname "$0")" && pwd)"
-TARGET="${1:?Usage: ./deploy.sh /path/to/project}"
+if [[ "${1:-}" == --codex ]]; then
+  exec bash "$GOLDEN_DIR/scripts/install-codex.sh" "${2:?Usage: ./deploy.sh --codex /path/to/project}"
+fi
+TARGET="${1:?Usage: ./deploy.sh [--codex] /path/to/project}"
 ERRORS=()
 
 if [ ! -d "$TARGET" ]; then
